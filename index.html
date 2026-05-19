@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outcome — Финансовый кабинет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#F65624;--orh:#D94A1B;--olt:#FFF3EE;--omu:rgba(246,86,36,.12);
+  --bg:#F5F5F7;--wh:#fff;--tx:#1D1D1F;--t2:#6E6E73;--t3:#AEAEB2;
+  --bd:#E5E5EA;--bd2:#F2F2F7;
+  --gn:#34C759;--rd:#FF3B30;--bl:#007AFF;--pu:#AF52DE;--am:#FF9500;
+  --r:14px;--rsm:10px;--rlg:20px;
+  --sh0:0 1px 4px rgba(0,0,0,.05);--sh:0 4px 20px rgba(0,0,0,.08);--shlg:0 12px 48px rgba(0,0,0,.14);
+  --sw:252px;--tr:.18s ease;
+}
+html{font-size:16px}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hidden{display:none!important}
+/* inputs */
+.ig{display:flex;flex-direction:column;gap:6px}
+.il{font-size:13px;font-weight:500;color:var(--t2)}
+.inp{padding:10px 13px;border-radius:var(--rsm);border:1.5px solid var(--bd);font-family:inherit;font-size:14px;color:var(--tx);background:var(--wh);transition:border-color var(--tr),box-shadow var(--tr);outline:none;width:100%}
+.inp:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--omu)}
+.inp::placeholder{color:var(--t3)}
+select.inp{cursor:pointer}
+textarea.inp{resize:vertical;min-height:80px;line-height:1.5}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:var(--rsm);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all var(--tr);border:none;outline:none;white-space:nowrap}
+.btn-p{background:var(--or);color:#fff}
+.btn-p:hover{background:var(--orh);transform:translateY(-1px);box-shadow:0 4px 14px rgba(246,86,36,.35)}
+.btn-p:active{transform:none}
+.btn-s{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+.btn-s:hover{background:var(--bd2)}
+.btn-g{background:transparent;color:var(--t2);padding:8px 12px}
+.btn-g:hover{background:var(--bg);color:var(--tx)}
+.btn-d{background:#FFF0EF;color:var(--rd)}
+.btn-d:hover{background:var(--rd);color:#fff}
+.btn-sm{padding:6px 13px;font-size:13px}
+.bico{padding:7px;border-radius:8px;background:var(--bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--tr);color:var(--t2)}
+.bico:hover{background:var(--bd);color:var(--tx)}
+/* badges */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.bg-or{background:var(--olt);color:var(--or)}
+.bg-gn{background:#E8F9EE;color:var(--gn)}
+.bg-rd{background:#FFF0EF;color:var(--rd)}
+.bg-gy{background:var(--bg);color:var(--t2)}
+.bg-bl{background:#EBF5FF;color:var(--bl)}
+/* cards */
+.card{background:var(--wh);border-radius:var(--rlg);padding:22px;box-shadow:var(--sh0);border:1px solid var(--bd2)}
+/* table */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd2)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;padding:11px 15px;border-bottom:1px solid var(--bd);background:var(--bg)}
+td{padding:13px 15px;font-size:14px;border-bottom:1px solid var(--bd2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bg)}
+/* modal */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:200;opacity:0;pointer-events:none;transition:opacity var(--tr)}
+.mov.open{opacity:1;pointer-events:all}
+.modal{background:var(--wh);border-radius:20px;padding:28px;width:480px;max-width:92vw;max-height:88vh;overflow-y:auto;box-shadow:var(--shlg);transform:scale(.95) translateY(10px);transition:transform var(--tr)}
+.mov.open .modal{transform:scale(1) translateY(0)}
+.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.mtit{font-size:19px;font-weight:700}
+.mcls{width:30px;height:30px;border-radius:50%;background:var(--bg);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--t2);transition:background var(--tr)}
+.mcls:hover{background:var(--bd)}
+.mft{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--bd2)}
+/* toast */
+.tc{position:fixed;bottom:22px;right:22px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--tx);color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;box-shadow:var(--sh);transform:translateX(110%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:8px;max-width:300px}
+.toast.show{transform:translateX(0)}
+.toast.ok{background:var(--gn)}
+.toast.err{background:var(--rd)}
+/* empty */
+.empty{text-align:center;padding:48px 20px;color:var(--t2)}
+.empty-ic{font-size:40px;margin-bottom:12px}
+.empty-tt{font-size:16px;font-weight:600;color:var(--tx);margin-bottom:5px}
+
+/* ════ LOGIN ════ */
+#ls{min-height:100vh;display:flex;background:#fff}
+.ll{flex:1;background:linear-gradient(150deg,#111 0%,#1D1D1F 100%);display:flex;flex-direction:column;justify-content:center;padding:60px;position:relative;overflow:hidden}
+.ll::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(246,86,36,.22) 0%,transparent 65%);bottom:-120px;right:-120px}
+.ll::after{content:'';position:absolute;width:180px;height:180px;background:radial-gradient(circle,rgba(246,86,36,.12) 0%,transparent 65%);top:60px;left:30px}
+.llc{position:relative;z-index:1}
+.ltag{font-size:38px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-1px;margin-top:26px}
+.ltag span{color:var(--or)}
+.ldesc{font-size:14px;color:rgba(255,255,255,.5);margin-top:12px;line-height:1.7;max-width:320px}
+.lfeats{margin-top:44px;display:flex;flex-direction:column;gap:13px}
+.lfeat{display:flex;align-items:center;gap:11px;color:rgba(255,255,255,.65);font-size:13px}
+.lfi{width:32px;height:32px;background:rgba(246,86,36,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.lr{width:460px;display:flex;align-items:center;justify-content:center;padding:44px}
+.lfw{width:100%;max-width:340px}
+.ltit{font-size:26px;font-weight:700}
+.lsub{font-size:13px;color:var(--t2);margin-top:5px}
+.lform{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.lerr{background:#FFF0EF;color:var(--rd);border-radius:var(--rsm);padding:9px 13px;font-size:13px;display:none}
+.lbtn{width:100%;padding:13px;background:var(--or);color:#fff;border:none;border-radius:var(--rsm);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all var(--tr);margin-top:3px}
+.lbtn:hover{background:var(--orh);transform:translateY(-1px);box-shadow:0 4px 14px rgba(246,86,36,.35)}
+.lhint{text-align:center;font-size:11px;color:var(--t3);margin-top:12px}
+
+/* ════ APP ════ */
+#app{display:flex;min-height:100vh}
+.sb{width:var(--sw);background:var(--wh);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto}
+.sbh{padding:20px 16px 17px;border-bottom:1px solid var(--bd2)}
+.sbn{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.ns{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;padding:9px 10px 3px;margin-top:5px}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:var(--rsm);cursor:pointer;transition:all var(--tr);font-size:14px;font-weight:500;color:var(--t2)}
+.ni:hover{background:var(--bg);color:var(--tx)}
+.ni.act{background:var(--olt);color:var(--or)}
+.nic{width:18px;height:18px;flex-shrink:0}
+.sbf{padding:13px 8px;border-top:1px solid var(--bd2)}
+.upill{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:var(--rsm);cursor:pointer;transition:background var(--tr)}
+.upill:hover{background:var(--bg)}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.avo{background:var(--olt);color:var(--or)}
+.avg{background:#E8F9EE;color:var(--gn)}
+.avb{background:#EBF5FF;color:var(--bl)}
+.avp{background:#F5EEFF;color:var(--pu)}
+.ava{background:#FFF3E0;color:var(--am)}
+.ui{flex:1;min-width:0}
+.un{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ur{font-size:11px;color:var(--t3)}
+.main{margin-left:var(--sw);flex:1;min-width:0}
+.mhdr{background:var(--wh);border-bottom:1px solid var(--bd);padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.ptit{font-size:17px;font-weight:600}
+.hac{display:flex;align-items:center;gap:9px}
+.mb{padding:24px 28px}
+.page{display:none}
+.page.act{display:block}
+/* kpi */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+.kc{background:var(--wh);border-radius:var(--rlg);padding:18px 20px;border:1px solid var(--bd2);box-shadow:var(--sh0)}
+.ki{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:12px}
+.kl{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px}
+.kv{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-top:3px;line-height:1}
+.ks{font-size:12px;color:var(--t2);margin-top:3px}
+/* grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+/* sec header */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.st{font-size:15px;font-weight:600}
+/* stat row */
+.sr{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd2)}
+.sr:last-child{border-bottom:none}
+.srl{font-size:14px;color:var(--t2);display:flex;align-items:center;gap:8px}
+.srv{font-size:14px;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+/* progress */
+.pg{height:5px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:5px}
+.pgf{height:100%;border-radius:3px;transition:width .5s}
+/* profile hero */
+.ph{border-radius:var(--rlg);padding:26px 28px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);right:-30px;top:-30px}
+.ph::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06);right:90px;bottom:-40px}
+.phc{position:relative;z-index:1}
+.pha{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.3);margin-bottom:12px}
+.phn{font-size:20px;font-weight:700}
+.phr{font-size:13px;opacity:.75;margin-top:2px}
+.phst{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}
+.phsv{font-size:20px;font-weight:700}
+.phsl{font-size:11px;opacity:.7;margin-top:1px}
+/* calc preview */
+.cp{background:var(--bg);border-radius:var(--r);padding:13px 15px;margin-top:12px}
+.cpt{font-size:10px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.7px;margin-bottom:9px}
+.cr{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:5px 0}
+.cr+.cr{border-top:1px solid var(--bd)}
+.cr.tot{font-weight:700;font-size:14px}
+/* comment */
+.cmt{background:var(--bg);border-radius:var(--r);padding:13px 15px;margin-bottom:10px}
+.cmt-txt{font-size:14px;line-height:1.5;color:var(--tx)}
+.cmt-meta{font-size:11px;color:var(--t3);margin-top:5px}
+/* accrual item */
+.acc-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--bd2)}
+.acc-item:last-child{border-bottom:none}
+.acc-label{font-size:14px;color:var(--tx);font-weight:500}
+.acc-desc{font-size:12px;color:var(--t2);margin-top:2px}
+.acc-val{font-size:15px;font-weight:700;color:var(--gn)}
+/* emp card */
+.emp-card{background:var(--wh);border:1px solid var(--bd2);border-radius:var(--r);padding:18px 20px;margin-bottom:12px;transition:box-shadow var(--tr)}
+.emp-card:hover{box-shadow:var(--sh)}
+.emp-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.emp-card-info{display:flex;align-items:center;gap:12px}
+.emp-card-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.emp-card-body{margin-top:14px;padding-top:14px;border-top:1px solid var(--bd2);display:none}
+.emp-card-body.open{display:block}
+/* dist bar */
+.db{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;margin-top:11px}
+.ds{transition:flex var(--tr);border-radius:4px}
+/* misc */
+.divider{height:1px;background:var(--bd2);margin:16px 0}
+.fw6{font-weight:600}.fw7{font-weight:700}
+.fz13{font-size:13px}.fz12{font-size:12px}.fz11{font-size:11px}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt14{margin-top:14px}.mt18{margin-top:18px}
+.flex{display:flex}.aic{align-items:center}.jcsb{justify-content:space-between}.gap8{gap:8px}.gap12{gap:12px}
+.tx-or{color:var(--or)}.tx-gn{color:var(--gn)}.tx-rd{color:var(--rd)}.tx-2{color:var(--t2)}
+/* scroll */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px}
+/* overlay sidebar mobile */
+#sbo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;display:none}
+#sbo.open{display:block}
+@media(max-width:960px){.kg{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .sb{transform:translateX(-100%);transition:transform var(--tr)}
+  .sb.sbo{transform:translateX(0)}
+  .main{margin-left:0}
+  .mb{padding:14px}
+  .kg{grid-template-columns:1fr 1fr;gap:10px}
+  .fg2,.fg3{grid-template-columns:1fr}
+  .ll{display:none}
+  .lr{width:100%}
+  #burger{display:flex!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="ls">
+  <div class="ll">
+    <div class="llc">
+      <svg width="130" height="19" viewBox="0 0 144 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26.2702 12.2853C26.2702 10.6479 25.3813 9.61872 23.0422 9.61872H14.2003C14.2003 6.77663 16.5043 4.47266 19.3464 4.47266H22.7147C27.9543 4.47266 30.9484 7.23282 30.9484 12.2853C30.9484 17.3378 27.9543 20.098 22.7147 20.098H14.2003C14.2003 17.2559 16.5043 14.9519 19.3464 14.9519H23.0422C25.3813 14.9519 26.2702 13.9227 26.2702 12.2853Z" fill="url(#lga)"/>
+        <path d="M4.67824 12.2853C4.67824 10.6479 5.56711 9.61872 7.90622 9.61872H11.602C14.4441 9.61872 16.7481 7.31475 16.7481 4.47266H8.2337C2.99408 4.47266 0 7.23282 0 12.2853C0 17.3378 2.99408 20.098 8.2337 20.098H11.602C14.4441 20.098 16.7481 17.794 16.7481 14.9519H7.90622C5.56711 14.9519 4.67824 13.9227 4.67824 12.2853Z" fill="#F65624"/>
+        <path d="M44.9478 5.32812C47.0169 5.32823 48.8296 6.02215 50.1255 7.2373C51.4218 8.453 52.1977 10.1873 52.1978 12.2588C52.1978 16.3506 49.0888 19.1531 44.9478 19.1533C40.8058 19.1533 37.6782 16.1999 37.6782 12.2588C37.6784 8.26166 40.787 5.32812 44.9478 5.32812ZM88.2476 5.32812C91.6502 5.32812 94.3615 7.21949 95.1958 10.1963H92.3257C91.6075 8.81369 90.1453 7.95898 88.2476 7.95898C85.9186 7.95905 83.7222 9.82318 83.7222 12.2588C83.7222 14.7595 85.6087 16.5213 88.2476 16.5215C90.1257 16.5215 91.5884 15.649 92.3101 14.2432H95.2153C94.3802 17.2614 91.6499 19.1533 88.2476 19.1533C84.1058 19.1532 80.978 16.1998 80.978 12.2588C80.9782 8.26175 84.0869 5.32827 88.2476 5.32812ZM103.458 5.32812C107.599 5.32812 110.708 8.26163 110.708 12.2588C110.708 16.3508 107.599 19.1533 103.458 19.1533C99.3158 19.1532 96.188 16.1998 96.188 12.2588C96.1881 8.26177 99.2969 5.32829 103.458 5.32812ZM56.8374 5.60938V12.6533C56.8374 14.8624 58.301 16.4658 60.2739 16.4658C62.247 16.4658 63.7104 14.8624 63.7104 12.6533V5.60938H66.4536V12.6533C66.4536 16.3064 63.9524 19.0966 60.2739 19.0967C56.671 19.0967 54.0933 16.307 54.0933 12.6533V5.60938H56.8374ZM80.0962 5.60938V8.14648H75.4751V18.8711H72.7319V8.14648H68.0737V5.60938H80.0962ZM116.042 5.60938L120.249 15.5303L124.422 5.60938H127.875V18.8711H125.132V10.6572L121.617 18.8711H118.864L115.348 10.6211V18.8711H112.604V5.60938H116.042ZM141.334 5.60938V8.14648H133.108V10.9619H141.034V13.499H133.108V16.3154H141.334V18.8711H130.364V5.60938H141.334ZM44.9478 7.95898C42.3088 7.95898 40.4214 9.82318 40.4214 12.2588C40.4214 14.7596 42.3088 16.5215 44.9478 16.5215C47.5867 16.5214 49.4546 14.7596 49.4546 12.2588C49.4545 9.82279 47.5868 7.95898 44.9478 7.95898ZM103.458 7.95898C100.819 7.95906 98.9321 9.82318 98.9321 12.2588C98.9321 14.7594 100.819 16.5213 103.458 16.5215C106.097 16.5215 107.965 14.7594 107.965 12.2588C107.965 9.82279 106.097 7.95898 103.458 7.95898Z" fill="white"/>
+        <defs><linearGradient id="lga" x1="30.9484" y1="12.2853" x2="14.9814" y2="12.2853" gradientUnits="userSpaceOnUse"><stop stop-color="#F65624"/><stop offset="1" stop-color="#F65624" stop-opacity="0"/></linearGradient></defs>
+      </svg>
+      <div class="ltag">Контроль<br>финансов <span>под рукой</span></div>
+      <div class="ldesc">Учёт доходов, расходов, зарплат и распределения прибыли в одном месте.</div>
+      <div class="lfeats">
+        <div class="lfeat"><div class="lfi">📊</div>Авторасчёт зарплат и бонусов</div>
+        <div class="lfeat"><div class="lfi">👥</div>Личные кабинеты сотрудников</div>
+        <div class="lfeat"><div class="lfi">💰</div>Начисления и история выплат</div>
+        <div class="lfeat"><div class="lfi">🔒</div>До 10 пользователей одновременно</div>
+      </div>
+    </div>
+  </div>
+  <div class="lr">
+    <div class="lfw">
+      <div class="ltit">Войти в кабинет</div>
+      <div class="lsub">Введите логин и пароль для входа</div>
+      <div class="lform">
+        <div id="lerr" class="lerr">Неверный логин или пароль</div>
+        <div class="ig"><label class="il">Логин</label><input id="lu" class="inp" type="text" placeholder="admin" autocomplete="username"></div>
+        <div class="ig"><label class="il">Пароль</label><input id="lp" class="inp" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+        <button class="lbtn" onclick="doLogin()">Войти →</button>
+        <div class="lhint">По умолчанию: admin / admin123</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="sbo" onclick="closeSb()"></div>
+<div id="app" class="hidden">
+  <aside class="sb" id="sb">
+    <div class="sbh">
+      <svg width="112" height="16" viewBox="0 0 144 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26.2702 12.2853C26.2702 10.6479 25.3813 9.61872 23.0422 9.61872H14.2003C14.2003 6.77663 16.5043 4.47266 19.3464 4.47266H22.7147C27.9543 4.47266 30.9484 7.23282 30.9484 12.2853C30.9484 17.3378 27.9543 20.098 22.7147 20.098H14.2003C14.2003 17.2559 16.5043 14.9519 19.3464 14.9519H23.0422C25.3813 14.9519 26.2702 13.9227 26.2702 12.2853Z" fill="url(#lgb)"/>
+        <path d="M4.67824 12.2853C4.67824 10.6479 5.56711 9.61872 7.90622 9.61872H11.602C14.4441 9.61872 16.7481 7.31475 16.7481 4.47266H8.2337C2.99408 4.47266 0 7.23282 0 12.2853C0 17.3378 2.99408 20.098 8.2337 20.098H11.602C14.4441 20.098 16.7481 17.794 16.7481 14.9519H7.90622C5.56711 14.9519 4.67824 13.9227 4.67824 12.2853Z" fill="#F65624"/>
+        <path d="M44.9478 5.32812C47.0169 5.32823 48.8296 6.02215 50.1255 7.2373C51.4218 8.453 52.1977 10.1873 52.1978 12.2588C52.1978 16.3506 49.0888 19.1531 44.9478 19.1533C40.8058 19.1533 37.6782 16.1999 37.6782 12.2588C37.6784 8.26166 40.787 5.32812 44.9478 5.32812ZM88.2476 5.32812C91.6502 5.32812 94.3615 7.21949 95.1958 10.1963H92.3257C91.6075 8.81369 90.1453 7.95898 88.2476 7.95898C85.9186 7.95905 83.7222 9.82318 83.7222 12.2588C83.7222 14.7595 85.6087 16.5213 88.2476 16.5215C90.1257 16.5215 91.5884 15.649 92.3101 14.2432H95.2153C94.3802 17.2614 91.6499 19.1533 88.2476 19.1533C84.1058 19.1532 80.978 16.1998 80.978 12.2588C80.9782 8.26175 84.0869 5.32827 88.2476 5.32812ZM103.458 5.32812C107.599 5.32812 110.708 8.26163 110.708 12.2588C110.708 16.3508 107.599 19.1533 103.458 19.1533C99.3158 19.1532 96.188 16.1998 96.188 12.2588C96.1881 8.26177 99.2969 5.32829 103.458 5.32812ZM56.8374 5.60938V12.6533C56.8374 14.8624 58.301 16.4658 60.2739 16.4658C62.247 16.4658 63.7104 14.8624 63.7104 12.6533V5.60938H66.4536V12.6533C66.4536 16.3064 63.9524 19.0966 60.2739 19.0967C56.671 19.0967 54.0933 16.307 54.0933 12.6533V5.60938H56.8374ZM80.0962 5.60938V8.14648H75.4751V18.8711H72.7319V8.14648H68.0737V5.60938H80.0962ZM116.042 5.60938L120.249 15.5303L124.422 5.60938H127.875V18.8711H125.132V10.6572L121.617 18.8711H118.864L115.348 10.6211V18.8711H112.604V5.60938H116.042ZM141.334 5.60938V8.14648H133.108V10.9619H141.034V13.499H133.108V16.3154H141.334V18.8711H130.364V5.60938H141.334ZM44.9478 7.95898C42.3088 7.95898 40.4214 9.82318 40.4214 12.2588C40.4214 14.7596 42.3088 16.5215 44.9478 16.5215C47.5867 16.5214 49.4546 14.7596 49.4546 12.2588C49.4545 9.82279 47.5868 7.95898 44.9478 7.95898ZM103.458 7.95898C100.819 7.95906 98.9321 9.82318 98.9321 12.2588C98.9321 14.7594 100.819 16.5213 103.458 16.5215C106.097 16.5215 107.965 14.7594 107.965 12.2588C107.965 9.82279 106.097 7.95898 103.458 7.95898Z" fill="#1D1D1F"/>
+        <defs><linearGradient id="lgb" x1="30.9484" y1="12.2853" x2="14.9814" y2="12.2853" gradientUnits="userSpaceOnUse"><stop stop-color="#F65624"/><stop offset="1" stop-color="#F65624" stop-opacity="0"/></linearGradient></defs>
+      </svg>
+    </div>
+    <nav class="sbn" id="sbn"></nav>
+    <div class="sbf">
+      <div class="upill" onclick="goProfile()">
+        <div class="av avo" id="sbav">A</div>
+        <div class="ui">
+          <div class="un" id="sbun">Admin</div>
+          <div class="ur" id="sbur">Администратор</div>
+        </div>
+        <button class="bico" onclick="event.stopPropagation();doLogout()" title="Выйти" style="margin-left:auto;padding:5px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="mhdr">
+      <div style="display:flex;align-items:center;gap:11px">
+        <button class="bico" id="burger" onclick="toggleSb()" style="display:none">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="ptit" id="ptit">Дашборд</div>
+      </div>
+      <div class="hac" id="hac"></div>
+    </header>
+    <div class="mb">
+      <div id="p-dashboard" class="page act"></div>
+      <div id="p-services" class="page"></div>
+      <div id="p-expenses" class="page"></div>
+      <div id="p-employees" class="page"></div>
+      <div id="p-founders" class="page"></div>
+      <div id="p-reports" class="page"></div>
+      <div id="p-profile" class="page"></div>
+      <div id="p-settings" class="page"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Начисление ══ -->
+<div class="mov" id="m-accrual">
+  <div class="modal">
+    <div class="mhd"><div class="mtit">Добавить начисление</div><button class="mcls" onclick="closeModal('m-accrual')">✕</button></div>
+    <div class="flex aic gap8" style="margin-bottom:18px">
+      <div class="av avo" id="acc-av" style="width:40px;height:40px;font-size:15px">?</div>
+      <div><div class="fw6" id="acc-name">—</div><div class="fz12 tx-2" id="acc-pos">—</div></div>
+    </div>
+    <div class="fg2" style="gap:13px">
+      <div class="ig"><label class="il">Сумма (₽)</label><input id="acc-amt" class="inp" type="number" placeholder="50000"></div>
+      <div class="ig"><label class="il">Дата</label><input id="acc-date" class="inp" type="date"></div>
+      <div class="ig" style="grid-column:span 2"><label class="il">Описание</label><input id="acc-desc" class="inp" type="text" placeholder="Аванс за май / Премия / Выплата"></div>
+    </div>
+    <div class="ig" style="margin-top:13px">
+      <label class="il">Тип</label>
+      <select id="acc-type" class="inp">
+        <option value="salary">Зарплата</option>
+        <option value="bonus">Бонус</option>
+        <option value="advance">Аванс</option>
+        <option value="other">Другое</option>
+      </select>
+    </div>
+    <div class="mft">
+      <button class="btn btn-s" onclick="closeModal('m-accrual')">Отмена</button>
+      <button class="btn btn-p" onclick="saveAccrual()">✓ Начислить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Комментарии сотрудника (для админа) ══ -->
+<div class="mov" id="m-comments">
+  <div class="modal" style="width:520px">
+    <div class="mhd"><div class="mtit" id="mc-title">Комментарии</div><button class="mcls" onclick="closeModal('m-comments')">✕</button></div>
+    <div id="mc-list"></div>
+    <div style="margin-top:14px;color:var(--t2);font-size:13px;text-align:center" id="mc-empty" class="hidden">Комментариев нет</div>
+    <div class="mft"><button class="btn btn-s" onclick="closeModal('m-comments')">Закрыть</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Добавить сотрудника ══ -->
+<div class="mov" id="m-emp">
+  <div class="modal">
+    <div class="mhd"><div class="mtit">Новый сотрудник</div><button class="mcls" onclick="closeModal('m-emp')">✕</button></div>
+    <div class="fg2">
+      <div class="ig"><label class="il">Имя Фамилия</label><input id="en" class="inp" type="text" placeholder="Иван Иванов"></div>
+      <div class="ig"><label class="il">Должность</label><input id="ep" class="inp" type="text" placeholder="Менеджер"></div>
+      <div class="ig"><label class="il">Оклад (₽/мес)</label><input id="es" class="inp" type="number" placeholder="60000"></div>
+      <div class="ig"><label class="il">% от выручки (бонус)</label><input id="eb" class="inp" type="number" placeholder="5" min="0" max="100"></div>
+      <div class="ig"><label class="il">Логин</label><input id="el" class="inp" type="text" placeholder="ivan"></div>
+      <div class="ig"><label class="il">Пароль</label><input id="epw" class="inp" type="text" placeholder="пароль для ЛК"></div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-s" onclick="closeModal('m-emp')">Отмена</button>
+      <button class="btn btn-p" onclick="saveEmployee()">+ Добавить</button>
+    </div>
+  </div>
+</div>
+
+<div class="tc" id="tc"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATA & STORAGE
+// ══════════════════════════════════════════════
+const SK = 'outcome_v3';
+
+function defData() {
+  return {
+    settings: { company: 'Моя Компания', currency: '₽' },
+    users: [{ id:'u1', name:'Администратор', username:'admin', password:'admin123', role:'admin', empId:null }],
+    employees: [],
+    founders: [],
+    services: [],
+    expenses: [],
+    accruals: [],    // { id, empId, amount, description, date, type, addedBy }
+    comments: []    // { id, empId, text, date, authorId }
+  };
+}
+
+let D = (()=>{ try{ const r=localStorage.getItem(SK); return r?JSON.parse(r):defData(); }catch{ return defData(); } })();
+function save(){ localStorage.setItem(SK, JSON.stringify(D)); }
+function uid(){ return '_'+Math.random().toString(36).slice(2,9); }
+function today(){ return new Date().toISOString().slice(0,10); }
+
+// ── SESSION: per-tab via sessionStorage ──
+// Each browser tab has its OWN session — никто не вылетает
+let CU = null; // current user for this tab
+
+function loadSession(){
+  try{
+    const s = sessionStorage.getItem('outcome_session');
+    if(s){
+      const u = JSON.parse(s);
+      // re-verify user still exists
+      const found = D.users.find(x=>x.id===u.id);
+      if(found){ CU = found; return true; }
+    }
+  }catch{}
+  return false;
+}
+function saveSession(user){ sessionStorage.setItem('outcome_session', JSON.stringify(user)); }
+function clearSession(){ sessionStorage.removeItem('outcome_session'); }
+
+// ══════════════════════════════════════════════
+// FORMATTING
+// ══════════════════════════════════════════════
+function fmt(n){ const s=D.settings.currency||'₽'; return s+new Intl.NumberFormat('ru-RU').format(Math.round(n||0)); }
+function fmtDate(d){ if(!d) return '—'; try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'}); }catch{ return d; } }
+function fmtDT(d){ if(!d) return '—'; try{ return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}); }catch{ return d; } }
+function ini(n){ return (n||'').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?'; }
+const avCls=['avo','avg','avb','avp','ava'];
+function avc(i){ return avCls[Math.abs(i)%avCls.length]; }
+const typeLabel={ salary:'Зарплата', bonus:'Бонус', advance:'Аванс', other:'Другое' };
+
+// ══════════════════════════════════════════════
+// CALCULATIONS
+// ══════════════════════════════════════════════
+function calc(){
+  const revenue = D.services.reduce((s,sv)=>s+(sv.price*sv.qty),0);
+  const expenses = D.expenses.reduce((s,e)=>s+e.amount,0);
+  const totalSalaries = D.employees.reduce((s,e)=>s+(e.salary||0),0);
+  const totalExpenses = expenses+totalSalaries;
+  const grossProfit = revenue-totalExpenses;
+  const empBonuses = D.employees.map(e=>({
+    ...e,
+    bonusAmt: revenue*(e.bonusPercent||0)/100,
+    totalComp: (e.salary||0)+revenue*(e.bonusPercent||0)/100
+  }));
+  const totalBonuses = empBonuses.reduce((s,e)=>s+e.bonusAmt,0);
+  const distributable = grossProfit-totalBonuses;
+  const totalFndPct = D.founders.reduce((s,f)=>s+(f.percent||0),0);
+  const fndDists = D.founders.map(f=>({
+    ...f, distAmt: distributable>0 ? distributable*(f.percent||0)/100 : 0
+  }));
+  return { revenue, expenses, totalSalaries, totalExpenses, grossProfit, empBonuses, totalBonuses, distributable, totalFndPct, fndDists };
+}
+
+function empAccrualTotal(empId){
+  return D.accruals.filter(a=>a.empId===empId).reduce((s,a)=>s+a.amount,0);
+}
+
+// ══════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════
+function doLogin(){
+  const un = document.getElementById('lu').value.trim();
+  const pw = document.getElementById('lp').value;
+  D = (()=>{ try{ const r=localStorage.getItem(SK); return r?JSON.parse(r):defData(); }catch{ return defData(); } })();
+  const user = D.users.find(u=>u.username===un&&u.password===pw);
+  const err = document.getElementById('lerr');
+  if(!user){ err.style.display='block'; return; }
+  err.style.display='none';
+  CU = user;
+  saveSession(user);
+  showApp();
+}
+document.getElementById('lp').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+document.getElementById('lu').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+
+function doLogout(){
+  clearSession();
+  CU = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('ls').style.display='flex';
+  document.getElementById('lu').value='';
+  document.getElementById('lp').value='';
+}
+
+function showApp(){
+  document.getElementById('ls').style.display='none';
+  document.getElementById('app').classList.remove('hidden');
+  // Update sidebar user info
+  document.getElementById('sbav').textContent = ini(CU.name);
+  const idx = D.employees.findIndex(e=>e.id===CU.empId);
+  document.getElementById('sbav').className = 'av '+avc(idx>=0?idx:0);
+  document.getElementById('sbun').textContent = CU.name;
+  document.getElementById('sbur').textContent = CU.role==='admin'?'Администратор':'Сотрудник';
+  buildNav();
+  const startPage = CU.role==='admin' ? 'dashboard' : 'profile';
+  navigate(startPage);
+  checkMobile();
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+const PAGES = {
+  admin: [
+    { id:'dashboard', icon:'📊', label:'Дашборд', sec:'Главное' },
+    { id:'services',  icon:'🧾', label:'Услуги и доходы', sec:null },
+    { id:'expenses',  icon:'💸', label:'Расходы', sec:null },
+    { id:'employees', icon:'👥', label:'Сотрудники', sec:'Управление' },
+    { id:'founders',  icon:'🏦', label:'Учредители', sec:null },
+    { id:'reports',   icon:'📈', label:'Отчёты', sec:'Аналитика' },
+    { id:'profile',   icon:'👤', label:'Мой кабинет', sec:null },
+    { id:'settings',  icon:'⚙️', label:'Настройки', sec:'Система' }
+  ],
+  employee: [
+    { id:'profile', icon:'👤', label:'Мой кабинет', sec:'Кабинет' }
+  ]
+};
+const TITLES = { dashboard:'Дашборд', services:'Услуги и доходы', expenses:'Расходы', employees:'Сотрудники', founders:'Учредители', reports:'Отчёты', profile:'Мой кабинет', settings:'Настройки' };
+
+function buildNav(){
+  const nav = document.getElementById('sbn');
+  const items = CU.role==='admin' ? PAGES.admin : PAGES.employee;
+  let html='';
+  items.forEach(p=>{
+    if(p.sec) html+=`<div class="ns">${p.sec}</div>`;
+    html+=`<div class="ni" data-pg="${p.id}" onclick="navigate('${p.id}')">`+
+          `<span class="nic">${p.icon}</span>${p.label}</div>`;
+  });
+  nav.innerHTML=html;
+}
+
+let currentPage='';
+function navigate(pg){
+  // guard non-admin pages
+  if(CU.role!=='admin'&&pg!=='profile') pg='profile';
+  currentPage=pg;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  document.getElementById('p-'+pg)?.classList.add('act');
+  document.querySelector(`.ni[data-pg="${pg}"]`)?.classList.add('act');
+  document.getElementById('ptit').textContent=TITLES[pg]||pg;
+  document.getElementById('hac').innerHTML='';
+  const R={dashboard:rDashboard,services:rServices,expenses:rExpenses,employees:rEmployees,founders:rFounders,reports:rReports,profile:rProfile,settings:rSettings};
+  R[pg]?.();
+  closeSb();
+}
+function goProfile(){ navigate('profile'); }
+
+// ══════════════════════════════════════════════
+// DASHBOARD (admin only)
+// ══════════════════════════════════════════════
+function rDashboard(){
+  const c=calc();
+  const kpis=[
+    {ic:'💰',lb:'Выручка',v:fmt(c.revenue),s:`${D.services.length} услуг`,bg:'var(--olt)',vc:'var(--tx)'},
+    {ic:'💸',lb:'Расходы',v:fmt(c.totalExpenses),s:`ФОТ: ${fmt(c.totalSalaries)}`,bg:'#FFF0EF',vc:'var(--rd)'},
+    {ic:'📈',lb:'Прибыль',v:fmt(c.grossProfit),s:c.revenue>0?Math.round(c.grossProfit/c.revenue*100)+'% маржа':'—',bg:c.grossProfit>=0?'#E8F9EE':'#FFF0EF',vc:c.grossProfit>=0?'var(--gn)':'var(--rd)'},
+    {ic:'🏦',lb:'К распределению',v:fmt(c.distributable),s:`${D.founders.length} учредителей`,bg:'#EBF5FF',vc:'var(--bl)'}
+  ];
+  const segs=['#F65624','#34C759','#007AFF','#AF52DE','#FF9500','#FF375F'];
+  const dist=c.revenue>0?[
+    {lb:'Расходы',v:c.expenses,cl:'#FF3B30'},
+    {lb:'Зарплаты',v:c.totalSalaries,cl:'#FF9500'},
+    ...c.fndDists.map((f,i)=>({lb:f.name,v:f.distAmt,cl:segs[i%segs.length]})),
+    ...c.empBonuses.filter(e=>e.bonusAmt>0).map(e=>({lb:e.name+' (бонус)',v:e.bonusAmt,cl:'#636366'}))
+  ]:[];
+
+  const recent=[...D.services].reverse().slice(0,5);
+  document.getElementById('p-dashboard').innerHTML=`
+    <div class="kg">
+      ${kpis.map(k=>`<div class="kc"><div class="ki" style="background:${k.bg}">${k.ic}</div><div class="kl">${k.lb}</div><div class="kv" style="color:${k.vc}">${k.v}</div><div class="ks">${k.s}</div></div>`).join('')}
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="sh"><div class="st">Последние услуги</div><button class="btn btn-s btn-sm" onclick="navigate('services')">Все →</button></div>
+        ${recent.length?recent.map(sv=>`<div class="sr"><div class="srl" style="gap:10px"><span style="font-size:15px">🧾</span><div><div style="font-weight:500;font-size:14px;color:var(--tx)">${sv.name}</div><div class="fz12 tx-2">${fmtDate(sv.date)} · ${sv.cat||'—'}</div></div></div><div class="srv tx-gn">+${fmt(sv.price*sv.qty)}</div></div>`).join('')
+        :'<div class="empty" style="padding:32px 0"><div class="empty-ic">🧾</div><div class="empty-tt">Нет услуг</div></div>'}
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="sh"><div class="st">Распределение</div></div>
+          ${dist.length?`<div class="db">${dist.map(d=>`<div class="ds" style="flex:${Math.max(d.v/c.revenue*100,1)};background:${d.cl}"></div>`).join('')}</div>`+''+dist.map(d=>`<div class="sr"><div class="srl"><span class="dot" style="background:${d.cl}"></span>${d.lb}</div><div class="srv">${fmt(d.v)}</div></div>`).join('')
+          :'<div class="empty" style="padding:24px 0"><div class="empty-ic">📊</div><div class="empty-tt">Нет данных</div></div>'}
+        </div>
+        <div class="card">
+          <div class="sh"><div class="st">Сводка</div></div>
+          <div class="sr"><div class="srl">Услуг</div><div class="srv">${D.services.length}</div></div>
+          <div class="sr"><div class="srl">Сотрудников</div><div class="srv">${D.employees.length}</div></div>
+          <div class="sr"><div class="srl">Учредителей</div><div class="srv">${D.founders.length}</div></div>
+          <div class="sr"><div class="srl">Начислений</div><div class="srv">${D.accruals.length}</div></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════
+// SERVICES
+// ══════════════════════════════════════════════
+function rServices(){
+  const c=calc();
+  const rows=D.services.map(sv=>`<tr>
+    <td><span style="font-weight:500">${sv.name}</span><br><span class="fz12 tx-2">${sv.cat||'—'}</span></td>
+    <td>${fmt(sv.price)}</td><td>${sv.qty}</td>
+    <td class="fw6 tx-gn">+${fmt(sv.price*sv.qty)}</td>
+    <td class="tx-2 fz13">${fmtDate(sv.date)}</td>
+    <td><button class="bico btn-d" onclick="delService('${sv.id}')">🗑</button></td>
+  </tr>`).join('');
+  document.getElementById('p-services').innerHTML=`
+    <div class="card" style="margin-bottom:15px">
+      <div class="sh"><div class="st">Добавить услугу / доход</div></div>
+      <div class="fg3">
+        <div class="ig"><label class="il">Название</label><input id="sn" class="inp" type="text" placeholder="Разработка сайта"></div>
+        <div class="ig"><label class="il">Цена (₽)</label><input id="sp" class="inp" type="number" placeholder="50000" oninput="updSvcPrev()"></div>
+        <div class="ig"><label class="il">Количество</label><input id="sq" class="inp" type="number" placeholder="1" value="1" oninput="updSvcPrev()"></div>
+        <div class="ig"><label class="il">Дата</label><input id="sd" class="inp" type="date" value="${today()}"></div>
+        <div class="ig"><label class="il">Категория</label><select id="sc" class="inp"><option>Разработка</option><option>Дизайн</option><option>Маркетинг</option><option>Консалтинг</option><option>SEO</option><option>Другое</option></select></div>
+        <div class="ig" style="justify-content:flex-end"><label class="il">&nbsp;</label><button class="btn btn-p" onclick="addService()" style="height:42px">+ Добавить</button></div>
+      </div>
+      <div id="svc-prev"></div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="st">Список услуг</div><span class="badge bg-gn">${fmt(c.revenue)} всего</span></div>
+      <div class="tw">${D.services.length?`<table><thead><tr><th>Название</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th>Дата</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+      :'<div class="empty"><div class="empty-ic">🧾</div><div class="empty-tt">Нет услуг</div><div style="font-size:13px">Добавьте первую услугу выше</div></div>'}</div>
+    </div>`;
+}
+function updSvcPrev(){
+  const p=parseFloat(document.getElementById('sp')?.value)||0;
+  const q=parseInt(document.getElementById('sq')?.value)||1;
+  const tot=p*q; if(!tot){document.getElementById('svc-prev').innerHTML='';return;}
+  const c=calc(); const nr=c.revenue+tot;
+  const bonRows=D.employees.filter(e=>e.bonusPercent>0).map(e=>`<div class="cr"><span>${e.name} (${e.bonusPercent}% бонус)</span><span>${fmt(nr*e.bonusPercent/100)}</span></div>`).join('');
+  document.getElementById('svc-prev').innerHTML=`<div class="cp"><div class="cpt">Авторасчёт</div><div class="cr"><span>Сумма услуги</span><span class="tx-gn fw6">${fmt(tot)}</span></div><div class="cr"><span>Новая выручка</span><span class="fw6">${fmt(nr)}</span></div>${bonRows}</div>`;
+}
+function addService(){
+  const name=document.getElementById('sn').value.trim();
+  const price=parseFloat(document.getElementById('sp').value)||0;
+  const qty=parseInt(document.getElementById('sq').value)||1;
+  const date=document.getElementById('sd').value||today();
+  const cat=document.getElementById('sc').value;
+  if(!name||!price){showToast('Введите название и цену','err');return;}
+  D.services.push({id:uid(),name,price,qty,date,cat});
+  save(); showToast('✅ Услуга добавлена'); rServices();
+}
+function delService(id){ D.services=D.services.filter(s=>s.id!==id); save(); showToast('Удалено'); rServices(); }
+
+// ══════════════════════════════════════════════
+// EXPENSES
+// ══════════════════════════════════════════════
+function rExpenses(){
+  const tot=D.expenses.reduce((s,e)=>s+e.amount,0);
+  const rows=D.expenses.map(e=>`<tr>
+    <td style="font-weight:500">${e.name}</td>
+    <td><span class="badge bg-gy">${e.cat}</span></td>
+    <td class="fw6 tx-rd">−${fmt(e.amount)}</td>
+    <td class="tx-2 fz13">${fmtDate(e.date)}</td>
+    <td><button class="bico btn-d" onclick="delExpense('${e.id}')">🗑</button></td>
+  </tr>`).join('');
+  document.getElementById('p-expenses').innerHTML=`
+    <div class="card" style="margin-bottom:15px">
+      <div class="sh"><div class="st">Добавить расход</div></div>
+      <div class="fg3">
+        <div class="ig"><label class="il">Название</label><input id="xn" class="inp" type="text" placeholder="Аренда офиса"></div>
+        <div class="ig"><label class="il">Сумма (₽)</label><input id="xa" class="inp" type="number" placeholder="30000"></div>
+        <div class="ig"><label class="il">Категория</label><select id="xc" class="inp"><option>Аренда</option><option>Маркетинг</option><option>Оборудование</option><option>ПО / Сервисы</option><option>Транспорт</option><option>Другое</option></select></div>
+        <div class="ig"><label class="il">Дата</label><input id="xd" class="inp" type="date" value="${today()}"></div>
+        <div class="ig" style="grid-column:span 2;justify-content:flex-end"><label class="il">&nbsp;</label><button class="btn btn-p" onclick="addExpense()" style="height:42px">+ Добавить расход</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="st">Список расходов</div><span class="badge bg-rd">−${fmt(tot)} всего</span></div>
+      <div class="tw">${D.expenses.length?`<table><thead><tr><th>Название</th><th>Категория</th><th>Сумма</th><th>Дата</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+      :'<div class="empty"><div class="empty-ic">💸</div><div class="empty-tt">Нет расходов</div></div>'}</div>
+    </div>`;
+}
+function addExpense(){
+  const name=document.getElementById('xn').value.trim();
+  const amount=parseFloat(document.getElementById('xa').value)||0;
+  const cat=document.getElementById('xc').value;
+  const date=document.getElementById('xd').value||today();
+  if(!name||!amount){showToast('Заполните поля','err');return;}
+  D.expenses.push({id:uid(),name,amount,cat,date});
+  save(); showToast('✅ Расход добавлен'); rExpenses();
+}
+function delExpense(id){ D.expenses=D.expenses.filter(e=>e.id!==id); save(); showToast('Удалено'); rExpenses(); }
+
+// ══════════════════════════════════════════════
+// EMPLOYEES (admin)
+// ══════════════════════════════════════════════
+function rEmployees(){
+  document.getElementById('hac').innerHTML=`<button class="btn btn-p btn-sm" onclick="openModal('m-emp')">+ Сотрудник</button>`;
+  const c=calc();
+  if(!D.employees.length){
+    document.getElementById('p-employees').innerHTML=`<div class="card"><div class="empty"><div class="empty-ic">👥</div><div class="empty-tt">Сотрудников нет</div><div style="font-size:13px">Нажмите «+ Сотрудник»</div></div></div>`;
+    return;
+  }
+  const cards=D.employees.map((e,i)=>{
+    const eb=c.empBonuses.find(b=>b.id===e.id)||{bonusAmt:0,totalComp:e.salary};
+    const user=D.users.find(u=>u.empId===e.id);
+    const accTotal=empAccrualTotal(e.id);
+    const cmtCount=D.comments.filter(c=>c.empId===e.id).length;
+    return `<div class="emp-card">
+      <div class="emp-card-top">
+        <div class="emp-card-info">
+          <div class="av ${avc(i)}" style="width:40px;height:40px;font-size:14px">${ini(e.name)}</div>
+          <div>
+            <div class="fw6" style="font-size:15px">${e.name}</div>
+            <div class="fz12 tx-2">${e.position||'—'} ${user?'· логин: <b>'+user.username+'</b>':''}</div>
+          </div>
+        </div>
+        <div class="emp-card-actions">
+          <div style="text-align:right">
+            <div class="fw7" style="font-size:16px">${fmt(eb.totalComp)}</div>
+            <div class="fz12 tx-2">оклад+бонус</div>
+          </div>
+          <button class="btn btn-p btn-sm" onclick="openAccrual('${e.id}')">💰 Начислить</button>
+          <button class="btn btn-s btn-sm" onclick="viewComments('${e.id}','${e.name}')">
+            💬 ${cmtCount>0?cmtCount+' коммент.':'Комментарии'}
+          </button>
+          <button class="bico btn-d" onclick="delEmployee('${e.id}')">🗑</button>
+        </div>
+      </div>
+      <div style="margin-top:13px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+        <div class="kc" style="padding:12px 14px">
+          <div class="kl">Оклад</div><div class="kv" style="font-size:18px">${fmt(e.salary)}</div>
+        </div>
+        <div class="kc" style="padding:12px 14px">
+          <div class="kl">% выручки</div><div class="kv" style="font-size:18px">${e.bonusPercent||0}%</div>
+        </div>
+        <div class="kc" style="padding:12px 14px">
+          <div class="kl">Бонус ₽</div><div class="kv tx-gn" style="font-size:18px">${fmt(eb.bonusAmt)}</div>
+        </div>
+        <div class="kc" style="padding:12px 14px">
+          <div class="kl">Начислено</div><div class="kv tx-or" style="font-size:18px">${fmt(accTotal)}</div>
+        </div>
+      </div>
+      ${D.accruals.filter(a=>a.empId===e.id).length?`
+      <div style="margin-top:13px">
+        <div class="fz11 fw6 tx-2" style="text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">История начислений</div>
+        ${D.accruals.filter(a=>a.empId===e.id).reverse().slice(0,3).map(a=>`
+          <div class="acc-item">
+            <div><div class="acc-label">${a.description||typeLabel[a.type]||'Начисление'}</div><div class="acc-desc">${fmtDate(a.date)} · <span class="badge bg-gy" style="font-size:10px;padding:2px 7px">${typeLabel[a.type]||a.type}</span></div></div>
+            <div class="flex aic gap8">
+              <div class="acc-val">+${fmt(a.amount)}</div>
+              <button class="bico btn-d" onclick="delAccrual('${a.id}','${e.id}')" style="padding:4px">🗑</button>
+            </div>
+          </div>`).join('')}
+        ${D.accruals.filter(a=>a.empId===e.id).length>3?`<div class="fz12 tx-2" style="margin-top:8px">+ ещё ${D.accruals.filter(a=>a.empId===e.id).length-3}</div>`:''}
+      </div>`:''}
+    </div>`;
+  }).join('');
+  document.getElementById('p-employees').innerHTML=`<div style="display:flex;flex-direction:column;gap:0">${cards}</div>`;
+}
+
+let _accEmpId=null;
+function openAccrual(empId){
+  _accEmpId=empId;
+  const e=D.employees.find(x=>x.id===empId);
+  if(!e) return;
+  const i=D.employees.indexOf(e);
+  document.getElementById('acc-av').textContent=ini(e.name);
+  document.getElementById('acc-av').className='av '+avc(i);
+  document.getElementById('acc-name').textContent=e.name;
+  document.getElementById('acc-pos').textContent=e.position||'—';
+  document.getElementById('acc-date').value=today();
+  document.getElementById('acc-amt').value='';
+  document.getElementById('acc-desc').value='';
+  openModal('m-accrual');
+}
+function saveAccrual(){
+  const amount=parseFloat(document.getElementById('acc-amt').value)||0;
+  const description=document.getElementById('acc-desc').value.trim();
+  const date=document.getElementById('acc-date').value||today();
+  const type=document.getElementById('acc-type').value;
+  if(!amount){showToast('Введите сумму','err');return;}
+  D.accruals.push({id:uid(),empId:_accEmpId,amount,description,date,type,addedBy:CU.id});
+  save(); showToast('✅ Начисление добавлено'); closeModal('m-accrual'); rEmployees();
+}
+function delAccrual(id,empId){ D.accruals=D.accruals.filter(a=>a.id!==id); save(); showToast('Удалено'); rEmployees(); }
+
+function viewComments(empId,name){
+  const cmts=D.comments.filter(c=>c.empId===empId);
+  document.getElementById('mc-title').textContent='Комментарии — '+name;
+  const el=document.getElementById('mc-list');
+  const emp=document.getElementById('mc-empty');
+  if(!cmts.length){ el.innerHTML=''; emp.classList.remove('hidden'); }
+  else{
+    emp.classList.add('hidden');
+    el.innerHTML=cmts.map(c=>`
+      <div class="cmt">
+        <div class="cmt-txt">${escHtml(c.text)}</div>
+        <div class="cmt-meta">${fmtDT(c.date)}</div>
+      </div>`).join('');
+  }
+  openModal('m-comments');
+}
+
+function saveEmployee(){
+  const name=document.getElementById('en').value.trim();
+  const pos=document.getElementById('ep').value.trim();
+  const salary=parseFloat(document.getElementById('es').value)||0;
+  const bonusPercent=parseFloat(document.getElementById('eb').value)||0;
+  const username=document.getElementById('el').value.trim();
+  const password=document.getElementById('epw').value.trim();
+  if(!name){showToast('Введите имя','err');return;}
+  if(username&&D.users.find(u=>u.username===username)){showToast('Логин уже занят','err');return;}
+  const empId=uid();
+  D.employees.push({id:empId,name,position:pos,salary,bonusPercent});
+  if(username&&password) D.users.push({id:uid(),name,username,password,role:'employee',empId});
+  save();
+  ['en','ep','es','eb','el','epw'].forEach(id=>document.getElementById(id).value='');
+  showToast('✅ Сотрудник добавлен'); closeModal('m-emp'); rEmployees();
+}
+function delEmployee(id){
+  D.employees=D.employees.filter(e=>e.id!==id);
+  D.users=D.users.filter(u=>u.empId!==id);
+  D.accruals=D.accruals.filter(a=>a.empId!==id);
+  D.comments=D.comments.filter(c=>c.empId!==id);
+  save(); showToast('Удалено'); rEmployees();
+}
+
+// ══════════════════════════════════════════════
+// FOUNDERS (admin)
+// ══════════════════════════════════════════════
+function rFounders(){
+  const c=calc();
+  const segs=['#F65624','#007AFF','#34C759','#AF52DE','#FF9500','#FF375F'];
+  const total=c.totalFndPct;
+  const rows=D.founders.map((f,i)=>`<tr>
+    <td><div class="flex aic gap8"><div class="av ${avc(i)}" style="width:30px;height:30px;font-size:11px">${ini(f.name)}</div><span class="fw6">${f.name}</span></div></td>
+    <td class="fw6">${f.percent}%</td>
+    <td style="width:120px"><div class="pg"><div class="pgf" style="width:${f.percent}%;background:${segs[i%segs.length]}"></div></div></td>
+    <td class="fw6 tx-or">${fmt(c.fndDists.find(d=>d.id===f.id)?.distAmt||0)}</td>
+    <td><button class="bico btn-d" onclick="delFounder('${f.id}')">🗑</button></td>
+  </tr>`).join('');
+  document.getElementById('p-founders').innerHTML=`
+    <div class="card" style="margin-bottom:15px">
+      <div class="sh"><div class="st">Добавить учредителя</div>${total>100?'<span class="badge bg-rd">⚠ Сумма > 100%</span>':''}</div>
+      <div class="fg2" style="max-width:500px">
+        <div class="ig"><label class="il">Имя Фамилия</label><input id="fn" class="inp" type="text" placeholder="Пётр Петров"></div>
+        <div class="ig"><label class="il">Доля (%)</label><input id="fp" class="inp" type="number" placeholder="60" min="0" max="100"></div>
+      </div>
+      <div style="margin-top:13px"><button class="btn btn-p" onclick="addFounder()">+ Добавить учредителя</button></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="sh"><div class="st">Учредители</div></div>
+        ${D.founders.length?`<div class="tw"><table><thead><tr><th>Учредитель</th><th>Доля</th><th>Прогресс</th><th>К получению</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        :'<div class="empty"><div class="empty-ic">🏦</div><div class="empty-tt">Нет учредителей</div></div>'}
+      </div>
+      <div class="card">
+        <div class="sh"><div class="st">Расчёт распределения</div></div>
+        <div class="cr"><span>Выручка</span><span class="fw6 tx-gn">${fmt(c.revenue)}</span></div>
+        <div class="cr"><span>Расходы</span><span class="tx-rd">−${fmt(c.expenses)}</span></div>
+        <div class="cr"><span>Зарплаты</span><span class="tx-rd">−${fmt(c.totalSalaries)}</span></div>
+        <div class="cr"><span>Бонусы</span><span class="tx-rd">−${fmt(c.totalBonuses)}</span></div>
+        <div class="cr tot"><span>К распределению</span><span class="tx-or">${fmt(c.distributable)}</span></div>
+        <div class="divider"></div>
+        ${c.fndDists.map((f,i)=>`<div class="cr"><span style="color:${segs[i%segs.length]}">${f.name} (${f.percent}%)</span><span class="fw6">${fmt(f.distAmt)}</span></div>`).join('')}
+      </div>
+    </div>`;
+}
+function addFounder(){
+  const name=document.getElementById('fn').value.trim();
+  const percent=parseFloat(document.getElementById('fp').value)||0;
+  if(!name||!percent){showToast('Заполните поля','err');return;}
+  D.founders.push({id:uid(),name,percent});
+  save(); document.getElementById('fn').value=''; document.getElementById('fp').value='';
+  showToast('✅ Учредитель добавлен'); rFounders();
+}
+function delFounder(id){ D.founders=D.founders.filter(f=>f.id!==id); save(); showToast('Удалено'); rFounders(); }
+
+// ══════════════════════════════════════════════
+// REPORTS (admin)
+// ══════════════════════════════════════════════
+function rReports(){
+  const c=calc();
+  const max=Math.max(c.revenue,c.totalExpenses,1);
+  const cats={};
+  D.expenses.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.amount);
+  const catSegs=['#F65624','#007AFF','#34C759','#AF52DE','#FF9500'];
+  const catItems=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('p-reports').innerHTML=`
+    <div class="g2" style="margin-bottom:15px">
+      <div class="card">
+        <div class="sh"><div class="st">Доходы vs Расходы</div></div>
+        <div style="display:flex;align-items:flex-end;gap:18px;height:110px;padding:0 8px;margin-top:14px">
+          ${[{lb:'Доходы',v:c.revenue,cl:'var(--gn)'},{lb:'Расходы',v:c.totalExpenses,cl:'var(--rd)'},{lb:'Прибыль',v:c.grossProfit,cl:c.grossProfit>=0?'var(--or)':'var(--rd)'}].map(b=>`
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1">
+            <div class="fz12 fw6" style="color:${b.cl}">${fmt(b.v)}</div>
+            <div style="width:100%;border-radius:7px 7px 0 0;background:${b.cl};height:${Math.max(Math.abs(b.v)/max*80,4)}px;transition:height .5s"></div>
+            <div class="fz11 tx-2">${b.lb}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <div class="sh"><div class="st">Расходы по категориям</div></div>
+        ${catItems.length?catItems.map(([ cat, amt ],i)=>`
+          <div class="sr">
+            <div class="srl"><span class="dot" style="background:${catSegs[i%catSegs.length]}"></span>${cat}</div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:70px"><div class="pg"><div class="pgf" style="width:${c.totalExpenses?amt/c.totalExpenses*100:0}%;background:${catSegs[i%catSegs.length]}"></div></div></div>
+              <div class="fw6 fz13">${fmt(amt)}</div>
+            </div>
+          </div>`).join(''):'<div class="empty" style="padding:28px 0"><div class="empty-ic">💸</div><div class="empty-tt">Нет расходов</div></div>'}
+      </div>
+    </div>
+    <div class="card">
+      <div class="sh"><div class="st">Детальный отчёт</div></div>
+      <div class="g3">
+        <div>
+          <div class="fz11 fw6 tx-2" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Доходы</div>
+          <div class="cr"><span>Выручка</span><span class="fw6 tx-gn">${fmt(c.revenue)}</span></div>
+          <div class="cr"><span>Кол-во услуг</span><span>${D.services.length}</span></div>
+          <div class="cr"><span>Средний чек</span><span>${D.services.length?fmt(c.revenue/D.services.length):'—'}</span></div>
+        </div>
+        <div>
+          <div class="fz11 fw6 tx-2" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Расходы</div>
+          <div class="cr"><span>Операционные</span><span class="tx-rd">${fmt(c.expenses)}</span></div>
+          <div class="cr"><span>ФОТ (оклады)</span><span class="tx-rd">${fmt(c.totalSalaries)}</span></div>
+          <div class="cr"><span>Бонусы</span><span class="tx-rd">${fmt(c.totalBonuses)}</span></div>
+          <div class="cr"><span>Начислено</span><span class="tx-or">${fmt(D.accruals.reduce((s,a)=>s+a.amount,0))}</span></div>
+        </div>
+        <div>
+          <div class="fz11 fw6 tx-2" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px">Итог</div>
+          <div class="cr"><span>Валовая прибыль</span><span class="fw6">${fmt(c.grossProfit)}</span></div>
+          <div class="cr"><span>К распределению</span><span class="fw6 tx-or">${fmt(c.distributable)}</span></div>
+          <div class="cr"><span>Маржа</span><span class="${c.grossProfit>=0?'tx-gn':'tx-rd'}">${c.revenue?Math.round(c.grossProfit/c.revenue*100)+'%':'—'}</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════
+// PROFILE  —  ЛК сотрудника (и админа)
+// ══════════════════════════════════════════════
+function rProfile(){
+  if(CU.role==='admin'){ rProfileAdmin(); return; }
+  rProfileEmployee();
+}
+
+function rProfileAdmin(){
+  const c=calc();
+  document.getElementById('p-profile').innerHTML=`
+    <div class="ph" style="background:linear-gradient(135deg,var(--or) 0%,#FF7A4D 100%)">
+      <div class="phc">
+        <div class="pha">${ini(CU.name)}</div>
+        <div class="phn">${CU.name}</div>
+        <div class="phr">Администратор</div>
+        <div class="phst">
+          <div><div class="phsv">${D.employees.length}</div><div class="phsl">Сотрудников</div></div>
+          <div><div class="phsv">${D.services.length}</div><div class="phsl">Услуг</div></div>
+          <div><div class="phsv">${fmt(c.revenue)}</div><div class="phsl">Выручка</div></div>
+          <div><div class="phsv">${fmt(c.grossProfit)}</div><div class="phsl">Прибыль</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="sh"><div class="st">Финансовая сводка</div></div>
+        <div class="sr"><div class="srl">Выручка</div><div class="srv tx-gn">${fmt(c.revenue)}</div></div>
+        <div class="sr"><div class="srl">Расходы</div><div class="srv tx-rd">−${fmt(c.totalExpenses)}</div></div>
+        <div class="sr"><div class="srl">Прибыль</div><div class="srv">${fmt(c.grossProfit)}</div></div>
+        <div class="sr"><div class="srl">К распределению</div><div class="srv tx-or">${fmt(c.distributable)}</div></div>
+      </div>
+      ${pwCard()}
+    </div>`;
+}
+
+function rProfileEmployee(){
+  const emp = D.employees.find(e=>e.id===CU.empId);
+  if(!emp){
+    document.getElementById('p-profile').innerHTML=`<div class="card"><div class="empty"><div class="empty-ic">👤</div><div class="empty-tt">Профиль не настроен</div><div style="font-size:13px">Обратитесь к администратору</div></div></div>`;
+    return;
+  }
+  const c=calc();
+  const idx=D.employees.indexOf(emp);
+  const eb=c.empBonuses.find(b=>b.id===emp.id)||{bonusAmt:0,totalComp:emp.salary};
+  const accruals=D.accruals.filter(a=>a.empId===emp.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const accTotal=accruals.reduce((s,a)=>s+a.amount,0);
+  const myComments=D.comments.filter(c=>c.empId===emp.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+  document.getElementById('p-profile').innerHTML=`
+    <div class="ph" style="background:linear-gradient(135deg,#1D1D1F 0%,#3A3A3C 100%)">
+      <div class="phc">
+        <div class="pha" style="background:rgba(246,86,36,.3);border-color:rgba(246,86,36,.5)">${ini(emp.name)}</div>
+        <div class="phn">${emp.name}</div>
+        <div class="phr">${emp.position||'Сотрудник'}</div>
+        <div class="phst">
+          <div><div class="phsv">${fmt(emp.salary)}</div><div class="phsl">Оклад</div></div>
+          <div><div class="phsv">${emp.bonusPercent||0}%</div><div class="phsl">% от выручки</div></div>
+          <div><div class="phsv">${fmt(eb.bonusAmt)}</div><div class="phsl">Бонус начислен</div></div>
+          <div><div class="phsv">${fmt(eb.totalComp)}</div><div class="phsl">Оклад + бонус</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-bottom:15px">
+      <div class="card">
+        <div class="sh"><div class="st">Мои начисления</div><span class="badge bg-or">${fmt(accTotal)} всего</span></div>
+        ${accruals.length?accruals.map(a=>`
+          <div class="acc-item">
+            <div>
+              <div class="acc-label">${a.description||typeLabel[a.type]||'Начисление'}</div>
+              <div class="acc-desc">${fmtDate(a.date)} · <span class="badge bg-gy" style="font-size:10px;padding:2px 7px">${typeLabel[a.type]||a.type}</span></div>
+            </div>
+            <div class="acc-val">+${fmt(a.amount)}</div>
+          </div>`).join('')
+        :`<div class="empty" style="padding:28px 0"><div class="empty-ic">💰</div><div class="empty-tt">Начислений нет</div><div style="font-size:13px">Администратор ещё не добавил начислений</div></div>`}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:15px">
+        <div class="card">
+          <div class="sh"><div class="st">Сводка по зарплате</div></div>
+          <div class="sr"><div class="srl">Оклад</div><div class="srv">${fmt(emp.salary)}</div></div>
+          <div class="sr"><div class="srl">Бонус (${emp.bonusPercent||0}% от выручки)</div><div class="srv tx-gn">${fmt(eb.bonusAmt)}</div></div>
+          <div class="sr"><div class="srl fw6">Оклад + бонус</div><div class="srv tx-or">${fmt(eb.totalComp)}</div></div>
+          <div class="sr"><div class="srl">Начислено вручную</div><div class="srv tx-or">${fmt(accTotal)}</div></div>
+        </div>
+        ${pwCard()}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sh"><div class="st">Мои комментарии</div></div>
+      <div class="ig" style="margin-bottom:13px">
+        <label class="il">Новый комментарий</label>
+        <textarea id="cmt-inp" class="inp" placeholder="Напишите заметку, вопрос или пожелание..."></textarea>
+      </div>
+      <button class="btn btn-p btn-sm" onclick="addComment()">Отправить</button>
+      <div class="divider"></div>
+      ${myComments.length?myComments.map(c=>`
+        <div class="cmt">
+          <div class="cmt-txt">${escHtml(c.text)}</div>
+          <div class="cmt-meta">${fmtDT(c.date)}</div>
+        </div>`).join('')
+      :'<div class="fz13 tx-2">Комментариев пока нет</div>'}
+    </div>`;
+}
+
+function pwCard(){
+  return `<div class="card">
+    <div class="sh"><div class="st">Сменить пароль</div></div>
+    <div style="display:flex;flex-direction:column;gap:11px">
+      <div class="ig"><label class="il">Текущий пароль</label><input id="po" class="inp" type="password" placeholder="••••••••"></div>
+      <div class="ig"><label class="il">Новый пароль</label><input id="pn" class="inp" type="password" placeholder="••••••••"></div>
+      <button class="btn btn-p btn-sm" onclick="chgPw()" style="align-self:flex-start">Сохранить</button>
+    </div>
+  </div>`;
+}
+
+function addComment(){
+  const txt=document.getElementById('cmt-inp')?.value.trim();
+  if(!txt){showToast('Напишите комментарий','err');return;}
+  D.comments.push({id:uid(),empId:CU.empId,text:txt,date:new Date().toISOString(),authorId:CU.id});
+  save(); showToast('✅ Комментарий добавлен'); rProfileEmployee();
+}
+
+function chgPw(){
+  const old=document.getElementById('po')?.value;
+  const nw=document.getElementById('pn')?.value;
+  if(!old||!nw){showToast('Заполните все поля','err');return;}
+  // Re-read data to get latest
+  D = (()=>{ try{ const r=localStorage.getItem(SK); return r?JSON.parse(r):defData(); }catch{ return defData(); } })();
+  const user=D.users.find(u=>u.id===CU.id);
+  if(!user||user.password!==old){showToast('Неверный текущий пароль','err');return;}
+  user.password=nw; save();
+  document.getElementById('po').value=''; document.getElementById('pn').value='';
+  showToast('✅ Пароль обновлён');
+}
+
+// ══════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════
+function rSettings(){
+  document.getElementById('p-settings').innerHTML=`
+    <div class="card" style="max-width:520px">
+      <div class="sh"><div class="st">Настройки компании</div></div>
+      <div style="display:flex;flex-direction:column;gap:13px;margin-bottom:16px">
+        <div class="ig"><label class="il">Название компании</label><input id="sc" class="inp" type="text" value="${escHtml(D.settings.company||'')}"></div>
+        <div class="ig"><label class="il">Валюта</label>
+          <select id="scr" class="inp">
+            <option value="₽" ${D.settings.currency==='₽'?'selected':''}>₽ Рубль</option>
+            <option value="$" ${D.settings.currency==='$'?'selected':''}>$ Доллар</option>
+            <option value="€" ${D.settings.currency==='€'?'selected':''}>€ Евро</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-p" onclick="saveSettings()">Сохранить</button>
+      <div class="divider"></div>
+      <div class="sh"><div class="st" style="color:var(--rd)">Опасная зона</div></div>
+      <button class="btn btn-d" onclick="clearData()">🗑 Очистить все данные</button>
+    </div>`;
+}
+function saveSettings(){
+  D.settings.company=document.getElementById('sc').value.trim()||'Моя Компания';
+  D.settings.currency=document.getElementById('scr').value;
+  save(); showToast('✅ Настройки сохранены');
+}
+function clearData(){
+  if(!confirm('Все данные будут удалены?')) return;
+  D=defData(); save(); showToast('Данные очищены'); rSettings();
+}
+
+// ══════════════════════════════════════════════
+// MODAL HELPERS
+// ══════════════════════════════════════════════
+function openModal(id){ document.getElementById(id)?.classList.add('open'); }
+function closeModal(id){ document.getElementById(id)?.classList.remove('open'); }
+// Close on overlay click
+document.querySelectorAll('.mov').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+function showToast(msg,type='ok'){
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.textContent=msg;
+  document.getElementById('tc').appendChild(t);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{ t.classList.remove('show'); setTimeout(()=>t.remove(),400); },2600);
+}
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ══════════════════════════════════════════════
+// RESPONSIVE
+// ══════════════════════════════════════════════
+function checkMobile(){ document.getElementById('burger').style.display=window.innerWidth<768?'flex':'none'; }
+function toggleSb(){ document.getElementById('sb').classList.toggle('sbo'); document.getElementById('sbo').classList.toggle('open'); }
+function closeSb(){ document.getElementById('sb').classList.remove('sbo'); document.getElementById('sbo').classList.remove('open'); }
+window.addEventListener('resize',checkMobile);
+
+// ══════════════════════════════════════════════
+// INIT — restore session on page load
+// ══════════════════════════════════════════════
+(function init(){
+  if(loadSession()){
+    showApp();
+  }
+})();
+</script>
+</body>
+</html>
